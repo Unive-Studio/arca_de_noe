@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arca de Noé - Centro Veterinário</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="scripts/carrossel_header.js" defer></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; }
+        .text-title { font-family: 'Fredoka', sans-serif; font-weight: 500; }
+        .bg-primary { background-color: #f0931b; } 
+        .text-primary { color: #f0931b; }
+        .bg-secondary { background-color: #19afa2; } 
+        .bg-secondary2 { background-color: #9e0000; } 
+        .text-secondary { color: #19afa2; }
+        .border-secondary { border-color: #19afa2; }
+        .paw-pattern {
+            background-image: url("images/paw-print.svg");
+            background-repeat: repeat;
+            background-size: 50px 50px;
+            background-position: center;
+        }
+
+        #mobile-menu {
+            transition: all 0.3s ease-out;
+            transform: translateY(-100%);
+        }
+        .menu-open {
+            transform: translateY(0) !important;
+        }
+    </style>
+
+    <link rel="icon" type="image/png" href="images/favicon.png">
+</head>
+
+<body class="bg-gray-50 text-gray-900">
+
+    <!-- Navegação -->
+    <nav class="sticky top-0 z-50 bg-gray-900 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+
+                <div class="flex items-center gap-2">
+                    <img src="images/favicon.png" alt="Logo." class="w-[50px] h-auto rounded-xl object-cover">
+                    <span class="text-4xl text-secondary text-title tracking-tight">arca<span class="text-primary"> de noé</span></span>
+                </div>
+
+                <div class="hidden md:flex space-x-8 font-semibold items-center text-white">
+                    <a href="#inicio" class="hover:text-secondary transition">Início</a>
+                    <a href="#servicos" class="hover:text-secondary transition">Serviços</a>
+                    <a href="#localizacao" class="hover:text-secondary transition">Localização</a>
+                    <a href="https://wa.me/5535991603658?text=Ol%C3%A1,%20vim%20do%20site%20da%20Arca%20de%20Noe!" target="_blank" class="bg-secondary text-white px-5 py-2 rounded-full hover:bg-blue-600 transition">
+                        Contatar Agora
+                    </a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button"><i data-lucide="menu" class="w-8 h-8 text-white"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Menu Mobile (Visível apenas quando aberto) -->
+    <div id="mobile-menu" class="fixed top-[64px] left-0 w-full h-auto bg-gray-900 shadow-xl p-4 text-center font-semibold transform -translate-y-full md:hidden z-[15]">
+        <a href="#inicio" class="block py-3 text-white border-b hover:bg-gray-700">Início</a>
+        <a href="#servicos" class="block py-3 text-white border-b hover:bg-gray-700">Serviços</a>
+        <a href="#localizacao" class="block py-3 text-white border-b hover:bg-gray-700">Localização</a>
+        <a href="https://wa.me/5535991603658?text=Ol%C3%A1,%20vim%20do%20site%20da%20Arca%20de%20Noe!" 
+            target="_blank" 
+            class="block mt-4 py-3 btn-primary bg-secondary text-white rounded-xl gap-2 flex items-center justify-center">
+            Contate o WhatsApp <i data-lucide="phone-outgoing" class="w-5 h-5"></i>
+        </a>
+    </div>
+
+
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative bg-primary text-white py-20 lg:py-32 overflow-hidden">
+        <div class="absolute inset-0 paw-pattern opacity-5"></div>
+
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h1 class="text-4xl lg:text-6xl font-extrabold leading-tight mb-6 text-gray-800">
+                        Cuidado completo para quem sempre está ao seu lado.
+                    </h1>
+                    <p class="text-gray-800 text-xl mb-8 font-semibold">
+                        Aqui na 
+                            <span class="text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.3)]">Arca de Noé</span>, 
+                        cada atendimento combina conhecimento técnico e amor pelos animais, do cuidado preventivo ao tratamento completo.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#contato" class="bg-secondary hover:bg-red-600 text-white px-8 py-4 rounded-lg font-bold transition flex items-center gap-2">
+                            <i data-lucide="calendar"></i> Marcar Consulta
+                        </a>
+                        <a href="#servicos" class="bg-primary border-2 border-white hover:border-white px-8 py-4 rounded-lg font-bold transition">
+                            Ver Serviços
+                        </a>
+                    </div>
+                </div>
+
+
+                <!-- Carrossel -->
+                <section 
+                    id="carrossel" 
+                    class="relative flex items-center justify-center 
+                    border-4 border-white rounded-2xl shadow-2xl
+                    w-full max-w-md aspect-[4/5]
+                    object-cover overflow-hidden bg-black"
+                >
+                    <!-- Camada 1 -->
+                    <div 
+                        id="bg1" 
+                        class="absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ease-in-out scale-100"
+                        style="background-image: url('images/carrossel/arca1.png'); background-blend-mode: multiply; opacity: 1;"
+                    ></div>
+                    <div 
+                        id="bg2" 
+                        class="absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ease-in-out scale-100"
+                        style="background-image: url('images/carrossel/arca1.png'); background-blend-mode: multiply; opacity: 0;"
+                    ></div>
+
+                </section>
+
+
+
+            </div>
+        </div>
+    </section>
+
+
+    <div class="grid grid-cols-3 gap-1 text-center pt-10 bg-white border-white text-gray-800">
+        
+        <!-- Card 1 -->
+        <div class="flex flex-col items-center">
+            <div class="md:w-20 md:h-20 w-14 h-14 flex items-center justify-center rounded-full shadow-xl  mb-2">
+                <i data-lucide="stethoscope" class="md:w-9 md:h-9 w-7 h-7"></i>
+            </div>
+            <span class="md:text-2xl text-xl font-bold ">7000+
+            </span>
+            <span class="text-gray-600 font-medium">Atendimentos</span>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="flex flex-col items-center">
+            <div class="md:w-20 md:h-20 w-14 h-14 flex items-center justify-center rounded-full bg-white shadow-xl mb-2">
+                <i data-lucide="map-pinned" class="md:w-9 md:h-9 w-7 h-7"></i>
+            </div>
+            <span class="md:text-2xl text-xl font-bold">2</span>
+            <span class="text-gray-600 font-medium">Unidades</span>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="flex flex-col items-center">
+            <div class="md:w-20 md:h-20 w-14 h-14 flex items-center justify-center rounded-full bg-white shadow-xl mb-2">
+                <i data-lucide="timer" class="md:w-9 md:h-9 w-7 h-7"></i>
+            </div>
+            <span class="md:text-2xl text-xl font-bold">7+</span>
+            <span class="text-gray-600 font-medium">Anos</span>
+        </div>
+
+    </div>
+
+    <!-- Seção de Serviços -->
+    <section id="servicos" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-primary text-3xl lg:text-4xl font-bold mb-4">Nossos Serviços</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Oferecemos uma infraestrutura completa para atender todas as necessidades do seu pet, desde a rotina de higiene até procedimentos complexos.</p>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                <!-- Serviço 1: Consultas -->
+                <div class="p-6 bg-gray-50 rounded-xl hover:shadow-lg transition group border-b-4 border-transparent hover:border-secondary">
+                    <div class="w-12 h-12 bg-gray-200 rounded-lg flex items-center justify-center mb-4 text-secondary group-hover:bg-secondary group-hover:text-white transition">
+                        <i data-lucide="stethoscope"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Consultas</h3>
+                    <p class="text-gray-600 text-sm">Clínica geral e especialistas focados no diagnóstico preciso.</p>
+                </div>
+
+                <!-- Serviço 2: Exames e Ultrasom -->
+                <div class="p-6 bg-gray-50 rounded-xl hover:shadow-lg transition group border-b-4 border-transparent hover:border-secondary">
+                    <div class="w-12 h-12 bg-gray-200 rounded-lg flex items-center justify-center mb-4 text-secondary group-hover:bg-secondary group-hover:text-white transition">
+                        <i data-lucide="activity"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Exames e Ultrassom</h3>
+                    <p class="text-gray-600 text-sm">Laboratório próprio e diagnóstico por imagem de alta resolução.</p>
+                </div>
+
+                <!-- Serviço 3: Cirurgias -->
+                <div class="p-6 bg-gray-50 rounded-xl hover:shadow-lg transition group border-b-4 border-transparent hover:border-secondary">
+                    <div class="w-12 h-12 bg-gray-200 rounded-lg flex items-center justify-center mb-4 text-secondary group-hover:bg-secondary group-hover:text-white transition">
+                        <i data-lucide="heart-pulse"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Cirurgias</h3>
+                    <p class="text-gray-600 text-sm">Centro cirúrgico moderno com monitoramento anestésico constante.</p>
+                </div>
+
+                <!-- Serviço 4: Internação -->
+                <div class="p-6 bg-gray-50 rounded-xl hover:shadow-lg transition group border-b-4 border-transparent hover:border-secondary">
+                    <div class="w-12 h-12 bg-gray-200 rounded-lg flex items-center justify-center mb-4 text-secondary group-hover:bg-secondary group-hover:text-white transition">
+                        <i data-lucide="hotel"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Internação</h3>
+                    <p class="text-gray-600 text-sm">Monitoramento 24h com equipe veterinária dedicada.</p>
+                </div>
+
+                <!-- Serviço 5: Vacinação -->
+                <div class="p-6 bg-gray-50 rounded-xl hover:shadow-lg transition group border-b-4 border-transparent hover:border-secondary">
+                    <div class="w-12 h-12 bg-gray-200 rounded-lg flex items-center justify-center mb-4 text-secondary group-hover:bg-secondary group-hover:text-white transition">
+                        <i data-lucide="shield-check"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Vacinação</h3>
+                    <p class="text-gray-600 text-sm">Protocolos vacinais atualizados para cães e gatos.</p>
+                </div>
+
+                <!-- Serviço 6: Banho e Tosa -->
+                <div class="p-6 bg-gray-50 rounded-xl hover:shadow-lg transition group border-b-4 border-transparent hover:border-secondary">
+                    <div class="w-12 h-12 bg-gray-200 rounded-lg flex items-center justify-center mb-4 text-secondary group-hover:bg-secondary group-hover:text-white transition">
+                        <i data-lucide="scissors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Banho e Tosa</h3>
+                    <p class="text-gray-600 text-sm">Estética animal com produtos de alta qualidade e carinho.</p>
+                </div>
+
+                <!-- Serviço 7: Oxigenioterapia -->
+                <div class="p-6 bg-gray-50 rounded-xl hover:shadow-lg transition group border-b-4 border-transparent hover:border-secondary">
+                    <div class="w-12 h-12 bg-gray-200 rounded-lg flex items-center justify-center mb-4 text-secondary group-hover:bg-secondary group-hover:text-white transition">
+                        <i data-lucide="wind"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Oxigenioterapia</h3>
+                    <p class="text-gray-600 text-sm">Suporte respiratório para casos críticos e emergências.</p>
+                </div>
+
+                <!-- Serviço 8: Medicamentos -->
+                <div class="p-6 bg-gray-50 rounded-xl hover:shadow-lg transition group border-b-4 border-transparent hover:border-secondary">
+                    <div class="w-12 h-12 bg-gray-200 rounded-lg flex items-center justify-center mb-4 text-secondary group-hover:bg-secondary group-hover:text-white transition">
+                        <i data-lucide="pill"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Farmácia</h3>
+                    <p class="text-gray-600 text-sm">Ampla linha de medicamentos e produtos veterinários.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Seção de Contato/CTA -->
+    <section id="localizacao" class="py-20 bg-primary text-white space-y-6">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gray-700/30 rounded-3xl p-8 lg:px-16 lg:py-12 overflow-hidden relative">
+                <div class="gap-12 relative z-10">
+                    <h2 class="text-3xl lg:text-4xl font-bold mb-6">Pronto para cuidar do seu melhor amigo?</h2>
+                    <p class="text-gray-200 mb-8">Agende uma visita ou entre em contato para dúvidas sobre procedimentos. Estamos disponíveis de segunda a sexta das 08:00 às 18:00 e aos sábados das 08:30 até 12:00.</p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gray-700/30 rounded-3xl lg:px-8 lg:py-14 py-6 overflow-hidden relative">
+
+                <div class="space-y-4 w-[86%] mx-auto">
+                    <p class="font-bold text-3xl">Unidade de Alterosa</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                        </div>
+                        <span>(35) 99160-3658 / (35) 3294-1879</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center">
+                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                        </div>
+                        <span>Praça Benedito Valadares, 260 - Alterosa - MG</span>
+                    </div>
+                </div>
+
+                <div class="px-3 mt-4">
+                    <div class="mx-4 w-[100%] h-[450px] mx-auto rounded-2xl overflow-hidden shadow-lg border border-white/10">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3718.457799296309!2d-46.14545588825358!3d-21.25333878079868!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94b5e13677f15d63%3A0x9ed412e27b2e2e62!2sArca%20de%20No%C3%A9!5e0!3m2!1spt-BR!2sbr!4v1767905863914!5m2!1spt-BR!2sbr" 
+                            width="100%" height="100%" 
+                            style="border:0;" allowfullscreen="" 
+                            loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gray-700/30 rounded-3xl lg:px-8 lg:py-14 py-6 overflow-hidden relative">
+
+                <div class="space-y-4 w-[86%] mx-auto">
+                    <p class="font-bold text-3xl">Unidade de Areado</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                        </div>
+                        <span>(35) 99889-4013 / (35) 3293-1582</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center">
+                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                        </div>
+                        <span>Rua Trajano Virgilio Franco, 76 - Areado - MG</span>
+                    </div>
+                </div>
+
+                <div class="px-3 mt-4">
+                    <div id="localizacao" class="mx-4 w-[100%] h-[450px] mx-auto rounded-2xl overflow-hidden shadow-lg border border-white/10">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7431.533569636678!2d-46.14975394967912!3d-21.359692299999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94b5e34552e1b619%3A0x11f3a4bb84cb6d4b!2sArca%20De%20Noe!5e0!3m2!1spt-BR!2sbr!4v1767912620287!5m2!1spt-BR!2sbr"
+                            width="100%" height="100%" 
+                            style="border:0;" allowfullscreen="" 
+                            loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center md:text-left">
+            <div class="grid md:grid-cols-2 gap-8 mb-8 border-b border-gray-800 pb-8">
+                <div>
+                    <div class="flex items-center justify-center md:justify-start gap-2 mb-4 text-tile">
+                        <img src="images/favicon.png" alt="Logo." class="w-[35px] h-auto rounded-xl object-cover">
+                        <span class="text-2xl font-bold text-secondary tracking-tight">arca <span class="text-primary">de noé</span></span>
+                    </div>
+                    <p class="text-sm">Dedicação total à saúde e felicidade dos animais desde 2018. Tecnologia e amor em um só lugar.</p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">Siga-nos</h4>
+                    <div class="flex justify-center md:justify-start gap-4">
+                        <a href="https://www.instagram.com/arcadenoe_areado_alterosa/" target="_blank" class="hover:text-white transition">
+                            <i data-lucide="instagram"></i>
+                        </a>
+                        <a href="https://www.facebook.com/petshop.denoe/" target="_blank" class="hover:text-white transition">
+                            <i data-lucide="facebook"></i>
+                        </a>
+                        <a href="https://maps.app.goo.gl/o3tHRnGDXmq7Gnbz5" target="_blank" class="hover:text-white transition">
+                            <i data-lucide="map-pin"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-sm">
+                &copy; 2026 Veterinária Arca de Noé. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- JavaScript para a Navegação Mobile -->
+    <script>
+        const menuToggle = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+
+        // Função para alternar a visibilidade do menu
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('menu-open');
+        });
+
+        // Fechar o menu ao clicar em um link (para navegação suave)
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('menu-open');
+            });
+        });
+
+        // Adiciona um listener de rolagem para fechar o menu se o usuário rolar
+        window.addEventListener('scroll', () => {
+            if (mobileMenu.classList.contains('menu-open')) {
+                mobileMenu.classList.remove('menu-open');
+            }
+        });
+        
+    </script>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+</html>
